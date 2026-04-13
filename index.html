@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portal Gaming</title>
+
+<style>
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial;
+    margin:0;
+    text-align:center;
+}
+
+h1{
+    background:#020617;
+    padding:20px;
+    margin:0;
+    color:#00ffcc;
+}
+
+.section{
+    margin:20px;
+}
+
+.games{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+button{
+    padding:10px 15px;
+    background:#1e293b;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#00ffcc;
+    color:black;
+}
+
+iframe{
+    margin-top:20px;
+    width:90%;
+    height:500px;
+    border:2px solid #00ffcc;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Portal Gaming</h1>
+
+<!-- ARCADE -->
+<div class="section">
+<h2>Arcade</h2>
+<div class="games" id="arcade"></div>
+</div>
+
+<!-- CLASICOS -->
+<div class="section">
+<h2>Clásicos</h2>
+<div class="games" id="clasicos"></div>
+</div>
+
+<!-- ACCION -->
+<div class="section">
+<h2>Acción</h2>
+<div class="games" id="accion"></div>
+</div>
+
+<iframe id="frame"></iframe>
+
+<script>
+const arcadeGames = [
+'https://playsnake.org/',
+'https://www.google.com/logos/2010/pacman10-i.html',
+'https://tetris.com/play-tetris',
+'https://slither.io',
+'https://agar.io',
+'https://diep.io',
+'https://paper-io.com',
+'https://krunker.io',
+'https://shellshock.io',
+'https://zombsroyale.io',
+'https://ev.io',
+'https://1v1.lol',
+'https://miniroyale2.io',
+'https://warbrokers.io',
+'https://starblast.io',
+'https://moomoo.io',
+'https://splix.io',
+'https://hole.io',
+'https://crowdcity.io'
+];
+
+const clasicosGames = [
+'https://www.freepacman.org',
+'https://www.freetetris.org',
+'https://www.chess.com/play/computer',
+'https://sudoku.com',
+'https://2048game.com',
+'https://minesweeperonline.com',
+'https://solitaired.com',
+'https://cardgames.io/hearts/',
+'https://cardgames.io/spades/',
+'https://cardgames.io/uno/',
+'https://playpager.com/tic-tac-toe/',
+'https://playpager.com/checkers/',
+'https://playpager.com/backgammon/',
+'https://playpager.com/dominoes/',
+'https://playpager.com/reversi/',
+'https://playpager.com/connect4/',
+'https://playpager.com/battleship/',
+'https://playpager.com/snake/',
+'https://playpager.com/pong/',
+'https://playpager.com/mahjong/'
+];
+
+const accionGames = [
+'https://venge.io',
+'https://deadshot.io',
+'https://fpsgo.io',
+'https://kirka.io',
+'https://forwardassault.io',
+'https://maskedforces.io',
+'https://crazygames.com/game/bullet-force-multiplayer',
+'https://crazygames.com/game/shell-shockers',
+'https://crazygames.com/game/madalin-stunt-cars-2',
+'https://crazygames.com/game/drift-hunters',
+'https://crazygames.com/game/moto-x3m',
+'https://crazygames.com/game/rooftop-snipers',
+'https://crazygames.com/game/getaway-shootout',
+'https://crazygames.com/game/stickman-hook',
+'https://crazygames.com/game/tank-trouble-2',
+'https://crazygames.com/game/smash-karts',
+'https://crazygames.com/game/basket-random',
+'https://crazygames.com/game/soccer-random',
+'https://crazygames.com/game/boxing-random'
+];
+
+function cargarJuegos(lista, contenedorId){
+    const contenedor = document.getElementById(contenedorId);
+    lista.forEach(url=>{
+        let btn = document.createElement('button');
+        btn.innerText = "Jugar";
+        btn.onclick = ()=> document.getElementById("frame").src = url;
+        contenedor.appendChild(btn);
+    });
+}
+
+cargarJuegos(arcadeGames, "arcade");
+cargarJuegos(clasicosGames, "clasicos");
+cargarJuegos(accionGames, "accion");
+</script>
+
+</body>
+</html>
